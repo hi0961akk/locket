@@ -638,7 +638,7 @@ imageURL: "https://raw.githubusercontent.com/hi0961akk/locket/main/locketimg.png
                             background: { colors: ["#CDB4DB", "#E2CFEA", "#F3E5F5"] },
                             icon: { data: "🫠", type: "emoji" },
                             max_lines: 1,
-                            text: "crush nhìn em một cái là xong",
+                            text: "lốp mà cứ đòi có danh phận",
                             text_color: "#593B68",
                             type: "static_content"
                         }
