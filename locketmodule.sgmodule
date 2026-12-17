@@ -19,7 +19,7 @@ http-request ^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:4
 #LocketGold
 #hostname = api.revenuecat.com, firebaseremoteconfig.googleapis.com
 revenuecat = type=http-response,engine=jsc,script-path=https://raw.githubusercontent.com/hi0961akk/locket/refs/heads/main/gold.js,pattern=^https:\/\/api\.revenuecat\.com\/.+\/(receipts$|subscribers\/[^/]+$),max-size=0,requires-body=true,timeout=60,script-update-interval=0,enable=true
-deleteHeader = type=http-request,engine=jsc,script-path=deleteHeader.js,pattern=^https:\/\/api\.revenuecat\.com\/.+\/(receipts|subscribers),max-size=131072,timeout=60,script-update-interval=0,enable=true
+deleteHeader = type=http-request,engine=jsc,script-path=https://raw.githubusercontent.com/hi0961akk/locket/refs/heads/main/deleteHeader.js,pattern=^https:\/\/api\.revenuecat\.com\/.+\/(receipts|subscribers),max-size=131072,timeout=60,script-update-interval=0,enable=true
 locket_rc = type=http-response,engine=jsc,script-path=Locket_Unlocked.js,pattern=^https:\/\/firebaseremoteconfig\.googleapis\.com\/v1\/projects\/locket-4252a\/.+,max-size=0,requires-body=true,timeout=60,script-update-interval=0,enable=true
 #************************************#
 
