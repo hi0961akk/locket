@@ -1,11 +1,3 @@
-// ============================================================
-// Locket Remote Config Rewrite
-// Endpoint: firebaseremoteconfig.googleapis.com
-// Dùng cho: Loon / Quantumult X / Surge / Shadowrocket
-// Tác giả: @duyvinh09
-// Vui lòng khi chia sẽ hoặc lấy về, làm ơn để nguồn giúp mình. Mình cảm ơn
-// ============================================================
-
 var ua = $request.headers["User-Agent"] || $request.headers["user-agent"] || "";
 var obj = JSON.parse($response.body);
 
@@ -71,8 +63,8 @@ if (ua.includes("Locket")) {
         android_subscribe_gold_button_enabled: "false",
         profile_badge_visible: "true",
         lunar_new_year_app_icon_enabled: "true",
-        settings_instagram_url: "https://www.instagram.com/dvinh.09/",
-        settings_tiktok_url: "https://tiktok.com/@duyvinh.09",
+        settings_instagram_url: "https://ct.vnpos.workers.dev",
+        settings_tiktok_url: "https://tiktok.com/@hienhaycai",
         star_sign_caption_image_url: "https://storage.googleapis.com/locket-public/overlays/star_signs",
     });
 
@@ -101,12 +93,58 @@ if (ua.includes("Locket")) {
         nimbus_errors_logged_override: JSON.stringify({"NimbusFetchError": 0, "NimbusRateLimitError": 0})
     });
 
+            // ============================================================
+    // 3. CAMERA, VIDEO & UPLOAD QUALITY
     // ============================================================
-    // 3. CAMERA, VIDEO, FILTERS & UPLOAD QUALITY
-    // ============================================================
+    Object.assign(obj.entries, {
+        camera: JSON.stringify({
+            gold_max_duration: 60.0,
+            max_duration: 60.0,
+            ultra_wide: true,
+            volume_button: true,
+            flash_button: true,
+            telephoto: true,
+            srgb: true,
+            lanczos: true,
+            quality_mbps: 0.6
+        }),
+        camera_roll: JSON.stringify({
+            gold_max_duration: 30.0,
+            video_max_duration: 30.0,
+            max_duration: 30.0,
+            trim_max_duration: 30.0,
+            camera_roll_max_duration: 30.0,
+            quality_mbps: 0.6,
+            flash_button: true
+        }),
+        live_photos: JSON.stringify({
+            capture: true,
+            video: true,
+            viewing: true,
+            catch_up: true,
+            widget_playback: true,
+            widget_looping_mode: "unseen"
+        }),
+        capture_classification_config: JSON.stringify({ detection: true, debug_caption: false, expanded_sheet_legacy_support: true, display_reaction_suggestions: true }),
+        camera_roll_preview_enabled: "true",
+        camera_roll_video_enabled: "true",
+        camera_roll_video_upload_enabled: "true",
+        internal_camera_roll_video_upload_enabled: "true",
+        longer_camera_roll_videos_enabled: "true",
+        video_sound_enabled: "true",
+        microphone_enabled: "true",
+        camera_microphone_enabled: "true",
+        audio_session_deactivation_enabled: "true",
+        zoom_enabled: "true",
+        upload_main: "false",
+        upload_main_image_quality: "0.6",
+        upload_main_image_size: "1440",
+        upload_thumbnail_image_quality: "0.8",
+        upload_thumbnail_image_size: "1020"
+    });
 
 
-//============================================================
+    // ============================================================
     // 4. BẠN BÈ, GIỚI HẠN & ĐỀ XUẤT KẾT BẠN
     // ============================================================
     Object.assign(obj.entries, {
@@ -356,7 +394,7 @@ if (ua.includes("Locket")) {
                     { overlay_id: "caption:weather", source: "local", caption: { type: "weather" }, sort_order: 6 },
                     { overlay_id: "caption:time", source: "local", caption: { type: "time" }, sort_order: 7 },
                     { overlay_id: "caption:streak", source: "local", caption: { type: "streak" }, sort_order: 8 },
-                    { overlay_id: "caption:star_sign", source: "local", caption: { type: "star_sign" }, sort_order: 9 }
+                    { overlay_id: "caption:star_sign", source: "local", caption: { type: "star_sign" }, sort_order: 9 },
                 ]
             },
             {
